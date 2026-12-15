@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Creation and IPC Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Process Creation & IPC Demo</h1>
+    <p>Operating Systems Project</p>
+</header>
+
+<nav>
+    <button onclick="showSection('creation')">
+        Process Creation
+    </button>
+
+    <button onclick="showSection('shared')">
+        Shared Memory
+    </button>
+
+    <button onclick="showSection('message')">
+        Message Passing
+    </button>
+
+    <button onclick="showSection('comparison')">
+        Comparison
+    </button>
+</nav>
+
+<main>
+
+    <!-- PROCESS CREATION -->
+    <section id="creation" class="section">
+        <h2>Process Creation</h2>
+
+        <p>Create child processes from a parent process.</p>
+
+        <button onclick="createProcess()">
+            Create Child Process
+        </button>
+
+        <button onclick="runProcesses()">
+            Run Processes
+        </button>
+
+        <button onclick="resetProcesses()">
+            Reset
+        </button>
+
+        <h3>Process List</h3>
+        <div id="processList"></div>
+
+        <h3>Activity Log</h3>
+        <div id="processLog" class="log">
+            Parent Process Started (PID: 1000)
+        </div>
+    </section>
+
+
+    <!-- SHARED MEMORY -->
+    <section id="shared" class="section hidden">
+        <h2>Shared Memory</h2>
+
+        <p>
+            Two processes access the same memory location.
+        </p>
+
+        <h3>Shared Variable</h3>
+
+        <div id="sharedValue">
+            0
+        </div>
+
+        <button onclick="writeMemory()">
+            Process A: Write +1
+        </button>
+
+        <button onclick="readMemory()">
+            Process B: Read
+        </button>
+
+        <button onclick="resetMemory()">
+            Reset Memory
+        </button>
+
+        <h3>Activity Log</h3>
+        <div id="sharedLog" class="log"></div>
+    </section>
+
+
+    <!-- MESSAGE PASSING -->
+    <section id="message" class="section hidden">
+        <h2>Message Passing</h2>
+
+        <p>
+            Process A sends messages to Process B.
+        </p>
+
+        <input
+            type="text"
+            id="messageInput"
+            placeholder="Enter your message"
+        >
+
+        <button onclick="sendMessage()">
+            Send Message
+        </button>
+
+        <button onclick="receiveMessage()">
+            Receive Message
+        </button>
+
+        <h3>Message Queue</h3>
+        <div id="messageQueue"></div>
+
+        <h3>Activity Log</h3>
+        <div id="messageLog" class="log"></div>
+    </section>
+
+
+    <!-- COMPARISON -->
+    <section id="comparison" class="section hidden">
+        <h2>IPC Methods Comparison</h2>
+
+        <table>
+            <tr>
+                <th>Feature</th>
+                <th>Shared Memory</th>
+                <th>Message Passing</th>
+            </tr>
+
+            <tr>
+                <td>Communication</td>
+                <td>Common memory</td>
+                <td>Sending messages</td>
+            </tr>
+
+            <tr>
+                <td>Speed</td>
+                <td>Usually faster</td>
+                <td>May be slower</td>
+            </tr>
+
+            <tr>
+                <td>Synchronization</td>
+                <td>Needs synchronization</td>
+                <td>Send/Receive coordination</td>
+            </tr>
+
+            <tr>
+                <td>Complexity</td>
+                <td>More complex to manage safely</td>
+                <td>Easier to organize</td>
+            </tr>
+
+            <tr>
+                <td>Usage</td>
+                <td>Large data sharing</td>
+                <td>Distributed systems</td>
+            </tr>
+        </table>
+
+        <h3>Conclusion</h3>
+
+        <p>
+            Shared memory allows processes to access the same
+            memory area. Message passing allows processes to
+            communicate by sending and receiving messages.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Operating Systems Project | Process Creation & IPC</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
